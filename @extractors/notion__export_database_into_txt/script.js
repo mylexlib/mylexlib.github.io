@@ -1,22 +1,22 @@
-const fs                = require('fs');
-const path              = require('path');
-const { Client }        = require('@notionhq/client');
+const fs = require('fs');
+const path = require('path');
+const { Client } = require('@notionhq/client');
 
 // Prefer environment variables; fallback keeps local runs working out of the box.
-const NOTION_API_KEY    = process.env.NOTION_API_KEY || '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';
-const DATABASE_ID       = process.env.DATABASE_ID || process.argv[3] || '3b2ae491-ed54-80e3-aa33-d84c862d9266';
-const OUTPUT_DIR        = path.resolve(process.argv[2] || './notion-export');
-const PAGE_ID           = process.env.PAGE_ID || '';
-const GROUP_PROPERTY    = 'Глава';        // <-- exact name of the property the table is grouped by
+const NOTION_API_KEY = '';
+const DATABASE_ID = process.env.DATABASE_ID || process.argv[3] || '3b2ae491-ed54-80e3-aa33-d84c862d9266';
+const OUTPUT_DIR = path.resolve(process.argv[2] || './notion-export');
+const PAGE_ID = process.env.PAGE_ID || '';
+const GROUP_PROPERTY = 'Глава';        // <-- exact name of the property the table is grouped by
 const GROUP_NUMBER_PROP = 'р.№';
-const PAGE_NUMBER_PROP  = 'г.№';
-const DESCRIPTION_PROP  = 'Описание';     // used if it exists, otherwise the first text of the page
-const DESCRIPTION_LEN   = 300;
-const META_FILE         = 'meta.json';
-const BUNDLE_FILE       = 'bundle.js';
-const UNGROUPED_FOLDER  = 'Ungrouped';
-const INDENT            = '    ';
-const UUID_RE           = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const PAGE_NUMBER_PROP = 'г.№';
+const DESCRIPTION_PROP = 'Описание';     // used if it exists, otherwise the first text of the page
+const DESCRIPTION_LEN = 300;
+const META_FILE = 'meta.json';
+const BUNDLE_FILE = 'bundle.js';
+const UNGROUPED_FOLDER = 'Ungrouped';
+const INDENT = '    ';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 if (!NOTION_API_KEY) {
   console.error('Error: set the NOTION_API_KEY environment variable.');
@@ -197,25 +197,25 @@ async function renderBlock(block, number) {
 function propertyToString(prop) {
   if (!prop) return '';
   switch (prop.type) {
-    case 'title':        return (prop.title || []).map((t) => t.plain_text).join('');
-    case 'rich_text':    return (prop.rich_text || []).map((t) => t.plain_text).join('');
-    case 'select':       return prop.select ? prop.select.name : '';
+    case 'title': return (prop.title || []).map((t) => t.plain_text).join('');
+    case 'rich_text': return (prop.rich_text || []).map((t) => t.plain_text).join('');
+    case 'select': return prop.select ? prop.select.name : '';
     case 'multi_select': return (prop.multi_select || []).map((s) => s.name).join(', ');
-    case 'status':       return prop.status ? prop.status.name : '';
-    case 'date':         return prop.date ? `${prop.date.start}${prop.date.end ? ' → ' + prop.date.end : ''}` : '';
-    case 'checkbox':     return prop.checkbox ? 'Yes' : 'No';
-    case 'number':       return prop.number != null ? String(prop.number) : '';
-    case 'url':          return prop.url || '';
-    case 'email':        return prop.email || '';
+    case 'status': return prop.status ? prop.status.name : '';
+    case 'date': return prop.date ? `${prop.date.start}${prop.date.end ? ' → ' + prop.date.end : ''}` : '';
+    case 'checkbox': return prop.checkbox ? 'Yes' : 'No';
+    case 'number': return prop.number != null ? String(prop.number) : '';
+    case 'url': return prop.url || '';
+    case 'email': return prop.email || '';
     case 'phone_number': return prop.phone_number || '';
-    case 'people':       return (prop.people || []).map((p) => p.name || p.id).join(', ');
-    case 'files':        return (prop.files || []).map((f) => f.name).join(', ');
-    case 'relation':     return (prop.relation || []).map((r) => r.id).join(', ');
+    case 'people': return (prop.people || []).map((p) => p.name || p.id).join(', ');
+    case 'files': return (prop.files || []).map((f) => f.name).join(', ');
+    case 'relation': return (prop.relation || []).map((r) => r.id).join(', ');
     case 'formula': {
       const v = prop.formula?.[prop.formula.type];
       return v != null ? String(v) : '';
     }
-    default:             return '';
+    default: return '';
   }
 }
 
@@ -282,16 +282,16 @@ function getHeadings(md) {
 function buildPageMeta(page, fileName, body) {
   const plain = toPlainText(body);
   return {
-    id          : page.id,
-    file        : fileName,
-    number      : `${getNumber(page, GROUP_NUMBER_PROP)}.${getNumber(page, PAGE_NUMBER_PROP)}`,
-    title       : getPageTitle(page),
-    description : getPropertyValue(page, DESCRIPTION_PROP) || truncate(plain, DESCRIPTION_LEN),
-    headings    : getHeadings(body),
-    words       : plain ? plain.split(' ').length : 0,
-    properties  : getProperties(page),
-    url         : page.url || '',
-    lastEdited  : page.last_edited_time || '',
+    id: page.id,
+    file: fileName,
+    number: `${getNumber(page, GROUP_NUMBER_PROP)}.${getNumber(page, PAGE_NUMBER_PROP)}`,
+    title: getPageTitle(page),
+    description: getPropertyValue(page, DESCRIPTION_PROP) || truncate(plain, DESCRIPTION_LEN),
+    headings: getHeadings(body),
+    words: plain ? plain.split(' ').length : 0,
+    properties: getProperties(page),
+    url: page.url || '',
+    lastEdited: page.last_edited_time || '',
   };
 }
 
@@ -299,7 +299,7 @@ function writeMetaFiles(groups) {
   for (const [groupDir, { group, pages }] of groups) {
     pages.sort((a, b) => a.file.localeCompare(b.file, 'bg', { numeric: true }));
     const words = pages.reduce((sum, p) => sum + p.words, 0);
-    const meta  = { group, pageCount: pages.length, words, pages };
+    const meta = { group, pageCount: pages.length, words, pages };
     fs.writeFileSync(path.join(groupDir, META_FILE), JSON.stringify(meta, null, 2) + '\n', 'utf8');
   }
 }
@@ -311,10 +311,10 @@ function writeRootMeta(groups) {
       return {
         folder,
         group,
-        meta      : `${folder}/${META_FILE}`,
-        pageCount : pages.length,
-        words     : pages.reduce((sum, p) => sum + p.words, 0),
-        pages     : pages.map(({ id, file, number, title, description, words, lastEdited }) => ({
+        meta: `${folder}/${META_FILE}`,
+        pageCount: pages.length,
+        words: pages.reduce((sum, p) => sum + p.words, 0),
+        pages: pages.map(({ id, file, number, title, description, words, lastEdited }) => ({
           id,
           file: `${folder}/${file}`,
           number,
@@ -328,12 +328,12 @@ function writeRootMeta(groups) {
     .sort((a, b) => a.folder.localeCompare(b.folder, 'bg', { numeric: true }));
 
   const meta = {
-    pageId      : resolvePageId(),
-    databaseId  : DATABASE_ID,
-    generatedAt : new Date().toISOString(),
-    folderCount : folders.length,
-    pageCount   : folders.reduce((sum, f) => sum + f.pageCount, 0),
-    words       : folders.reduce((sum, f) => sum + f.words, 0),
+    pageId: resolvePageId(),
+    databaseId: DATABASE_ID,
+    generatedAt: new Date().toISOString(),
+    folderCount: folders.length,
+    pageCount: folders.reduce((sum, f) => sum + f.pageCount, 0),
+    words: folders.reduce((sum, f) => sum + f.words, 0),
     folders,
   };
   fs.writeFileSync(path.join(OUTPUT_DIR, META_FILE), JSON.stringify(meta, null, 2) + '\n', 'utf8');
@@ -378,15 +378,15 @@ async function fetchAllDatabasePages(databaseId) {
 
 async function exportPage(page, index, total, groups, usedPaths, fileContents) {
   const numberId = `${getNumber(page, GROUP_NUMBER_PROP)}_${getNumber(page, PAGE_NUMBER_PROP)}_`;
-  const title    = getPageTitle(page);
-  const group    = getGroupName(page);
-  const folder   = sanitizeFilename(group);
+  const title = getPageTitle(page);
+  const group = getGroupName(page);
+  const folder = sanitizeFilename(group);
   const groupDir = path.join(OUTPUT_DIR, folder);
 
   console.log(`[${index + 1}/${total}] ${group} / ${title}`);
 
   const body = await renderBlocks(await fetchAllChildren(page.id));
-  const doc  = `# ${title}\n\n${body}`.replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+  const doc = `# ${title}\n\n${body}`.replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 
   // duplicates are checked only within this run, so a re-run overwrites old files
   let fileName = `${numberId}${sanitizeFilename(title)}.md`;
@@ -412,8 +412,8 @@ async function main() {
   const pages = await fetchAllDatabasePages(DATABASE_ID);
   console.log(`Found ${pages.length} page(s). Exporting to ${OUTPUT_DIR} ...`);
 
-  const groups       = new Map();
-  const usedPaths    = new Set();
+  const groups = new Map();
+  const usedPaths = new Set();
   const fileContents = {};
 
   for (let i = 0; i < pages.length; i++) {
