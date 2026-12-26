@@ -505,12 +505,13 @@
 }
 
 .outline-item {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.4;
   color: var(--dim);
   padding: 5px 8px;
   border-radius: 6px;
   transition: background .12s, color .12s;
+  text-decoration: none;
 }
 
 .outline-item:hover {
