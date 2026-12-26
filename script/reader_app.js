@@ -307,17 +307,10 @@ async function openFlatIndex(flatIdx) {
     }
     const { html, headings } = renderMarkdown(mdText);
 
-    const words = mdText.trim().split(/\s+/).length;
-    const mins = Math.max(1, Math.round(words / 200));
-
     $('readerArticle').innerHTML = `
       <div class="reader-crumb">
         <span class="reader-crumb-badge">Глава ${item.chIdx + 1} от ${folders.length}</span>
         <span>${esc(item.folder.folder)}</span>
-      </div>
-      <div class="reader-meta-bar">
-        ${item.page.number ? `<span>Тема ${esc(item.page.number)}</span>` : ''}
-        <span>~${mins} мин четене (${words.toLocaleString('bg-BG')} думи)</span>
       </div>
       <div class="md-body">${html}</div>
 
