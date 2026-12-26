@@ -508,7 +508,7 @@
   font-size: 15px;
   line-height: 1.4;
   color: var(--dim);
-  padding: 5px 8px;
+  padding: 5px 0px;
   border-radius: 6px;
   transition: background .12s, color .12s;
   text-decoration: none;
