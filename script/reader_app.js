@@ -235,13 +235,6 @@ function renderToc() {
 
 function renderOutline(headings) {
   readerState.lastHeadings = headings || [];
-  const infoHtml = book ? `
-    <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line);">
-      <div class="outline-title">За книгата</div>
-      <div class="kv"><span>Автор</span><span>${esc(book.a || '—')}</span></div>
-      ${book.category ? `<div class="kv"><span>Категория</span><span>${esc(book.category)}</span></div>` : ''}
-      ${readerState.meta?.words ? `<div class="kv"><span>Думи</span><span>${readerState.meta.words.toLocaleString('bg-BG')}</span></div>` : ''}
-    </div>` : '';
 
   const listHtml = headings.length
     ? headings.map(h => `<a class="outline-item lvl-${h.level}" href="#${h.id}">${esc(h.text)}</a>`).join('')
@@ -249,8 +242,7 @@ function renderOutline(headings) {
 
   $('outlinePanel').innerHTML = `
     <div class="outline-title">В тази тема</div>
-    <nav class="outline-list">${listHtml}</nav>
-    ${infoHtml}`;
+    <nav class="outline-list">${listHtml}</nav>`;
 }
 
 function updateProgressAndTopNav() {
