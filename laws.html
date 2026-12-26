@@ -34,7 +34,7 @@
     <div class="body no-r" id="body">
       <aside class="left" style="width: 260px;">
         <div id="nav"></div>
-        <div id="pinned"></div>
+        <!-- <div id="pinned"></div> -->
       </aside>
 
       <main class="laws-main">
@@ -52,13 +52,20 @@
               </label>
 
               <button class="btn" id="openCasesDrawerBtn" onclick="openCasesDrawer()" title="Всички казуси по папки">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
                 <span>Казуси</span>
                 <span class="cases-count-pill" id="casesCountBadge">0</span>
               </button>
 
               <button class="btn btn-accent" id="newCaseBtn" onclick="openCaseModal()" title="Започни нов казус">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
                 <span>Нов казус</span>
               </button>
             </div>
@@ -138,13 +145,21 @@
                     title="Въведи номер на член (напр. 120 или 130а) и натисни Enter" autocomplete="off" />
                 </div>
                 <div class="stage-search-text">
-                  <svg class="toolbar-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="toolbar-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                   </svg>
-                  <input type="text" id="searchInput" class="stage-text-input" placeholder="Търси текст, к.д. №, решение (мин. 2 знака)..." autocomplete="off" />
-                  <button type="button" class="toolbar-search-clear" id="clearSearchBtn" title="Изчисти търсенето" aria-label="Изчисти търсенето" style="display:none;">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  <input type="text" id="searchInput" class="stage-text-input"
+                    placeholder="Търси текст, к.д. №, решение (мин. 2 знака)..." autocomplete="off" />
+                  <button type="button" class="toolbar-search-clear" id="clearSearchBtn" title="Изчисти търсенето"
+                    aria-label="Изчисти търсенето" style="display:none;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                   </button>
                 </div>
               </div>
@@ -174,17 +189,23 @@
       <div class="modal-header">
         <h2 id="caseModalTitle">Нов казус</h2>
         <button class="icon-btn" onclick="closeModal('caseModal')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
           <span>Затвори</span>
         </button>
       </div>
       <p class="modal-desc" id="caseModalDesc">
-        Въведи име и описание на казуса. След създаване ще можеш да добавяш членове от законите и коментари в последователност.
+        Въведи име и описание на казуса. След създаване ще можеш да добавяш членове от законите и коментари в
+        последователност.
       </p>
       <div class="form-error" id="caseModalError" style="display:none;"></div>
       <div class="form-field">
         <label for="caseTitleInput">Име на казуса *</label>
-        <input type="text" id="caseTitleInput" class="form-input" placeholder="напр. Договорна отговорност при забава на плащане" />
+        <input type="text" id="caseTitleInput" class="form-input"
+          placeholder="напр. Договорна отговорност при забава на плащане" />
       </div>
       <div class="form-field">
         <label for="caseDescInput">Описание на казуса *</label>
@@ -211,7 +232,11 @@
       <div class="modal-header">
         <h2 id="appDialogTitle">Потвърждение</h2>
         <button class="icon-btn" onclick="closeAppDialog(false)" aria-label="Затвори">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
       <p class="modal-desc" id="appDialogMessage"></p>
