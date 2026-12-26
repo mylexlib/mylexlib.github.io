@@ -333,11 +333,6 @@ async function openFlatIndex(flatIdx) {
           ${nextItem ? `<span class="pager-sub">${esc(nextItem.folder.folder)}</span>` : ''}
         </button>
       </div>
-
-      <div class="reader-chapter-nav">
-        <button class="ch-jump-btn" ${prevChFirstIdx >= 0 ? `data-flat="${prevChFirstIdx}"` : 'disabled'}>← Предишна глава</button>
-        <button class="ch-jump-btn" ${nextChFirstIdx >= 0 ? `data-flat="${nextChFirstIdx}"` : 'disabled'}>Следваща глава →</button>
-      </div>
     `;
 
     renderOutline(headings);
