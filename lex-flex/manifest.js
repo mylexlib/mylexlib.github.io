@@ -173,16 +173,59 @@ window.LEGAL_MANIFEST = {
     }
   ],
 
+  courts: [
+    {
+      id: "КС",
+      name: "Конституционен съд",
+      fullName: "Конституционен съд на Република България",
+      color: "#5b7cf0",
+      portal: "https://www.constcourt.bg/bg/search-interpretative"
+    },
+    {
+      id: "ВКС",
+      name: "Върховен касационен съд",
+      fullName: "Върховен касационен съд на Република България",
+      color: "#3bb08f",
+      portal: "https://www.vks.bg/"
+    },
+    {
+      id: "ВАС",
+      name: "Върховен административен съд",
+      fullName: "Върховен административен съд на Република България",
+      color: "#e0a93b",
+      portal: "https://www.sac.government.bg/"
+    }
+  ],
+
   practice: [
-    // СЪДЕБНА ПРАКТИКА (практика/)
-    // При добавяне на практика от ВКС/ВАС, добави нов запис със съответния `lawId` и `court`.
+    // СЪДЕБНА ПРАКТИКА (@context/laws/практика/)
+    // При добавяне на нова практика от ВКС/ВАС, добавете файл и запис със съответния `court` и `lawId` (или null за обща практика).
     {
       id: "ks-krb",
       lawId: "krb",
       court: "КС",
+      kind: "Тълкувателно решение",
       title: "Тълкувателни решения на Конституционния съд на РБ",
       decisionCount: 140,
       file: "практика/кс.js"
+    },
+    {
+      id: "vks-general",
+      lawId: null,
+      court: "ВКС",
+      kind: "Тълкувателно решение",
+      title: "Тълкувателни решения и практика на ВКС",
+      decisionCount: 0,
+      file: "практика/вкс.js"
+    },
+    {
+      id: "vas-general",
+      lawId: null,
+      court: "ВАС",
+      kind: "Тълкувателно решение",
+      title: "Тълкувателни решения и практика на ВАС",
+      decisionCount: 0,
+      file: "практика/вас.js"
     }
   ]
 };

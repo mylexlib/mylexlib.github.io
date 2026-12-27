@@ -27,6 +27,7 @@
     sun: I('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>'),
     moon: I('<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>'),
     x: I('<path d="M6 6l12 12M18 6L6 18"/>'),
+    pin: I('<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>'),
     sort: I('<path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/>')
   };
 
@@ -81,6 +82,12 @@
     return `<button class="st ret" style="opacity:.75" data-cycle-status="${b.id}" title="Промени статус">Непрочетена<small>Кликни за статус</small></button>`;
   };
 
+  const isFav = b => typeof window.isLawLibFavorite === 'function' && window.isLawLibFavorite(b.pageId);
+  const pinBtn = b => {
+    const active = isFav(b);
+    return `<button type="button" class="fav-pin-btn${active ? ' active' : ''}" data-toggle-fav="${b.id}" title="${active ? 'Премахни от любими' : 'Закачи в любими'}" aria-label="${active ? 'Премахни от любими' : 'Закачи в любими'}" aria-pressed="${active}">${ICON.pin}</button>`;
+  };
+
   const rowHTML = (b, i) => {
     const catName = b.category || 'Право';
     const color = catColor(catName);
@@ -88,7 +95,7 @@
       <div class="ti">${cover(b)}<div><p>${b.t}</p><b>${b.a || ''}</b></div></div>
       <div class="rt">${fmt(b.r)}</div>
       <div class="cat"><span class="dot" style="background:${color}33;color:${color}">${catShort(catName)}</span>${catName}</div>
-      <div>${status(b)}</div></div>`;
+      <div class="status-cell">${status(b)}${pinBtn(b)}</div></div>`;
   };
 
   $('lib').innerHTML = `
@@ -156,7 +163,12 @@
       <div class="pcover">${cover(b)}</div>
       <h2 class="ptitle">${b.t}</h2><p class="pauthor">${b.a || ''}</p>
       <div class="pmeta"><span class="rt">${fmt(b.r)}</span><span class="cat"><span class="dot" style="background:${color}33;color:${color}">${catShort(catName)}</span>${catName}</span></div>
-      <div class="pactions"><a class="read-btn" href="${bookUrl(b)}">Отвори за четене</a></div>
+      <div class="pactions">
+        <a class="read-btn" href="${bookUrl(b)}">Отвори за четене</a>
+        <button type="button" class="fav-pin-panel-btn${isFav(b) ? ' active' : ''}" data-toggle-fav="${b.id}">
+          ${ICON.pin}<span>${isFav(b) ? 'Закачено в любими' : 'Закачи в любими'}</span>
+        </button>
+      </div>
       <div class="sec"><div class="head">Статус</div>${status(b)}</div>
       <div class="sec"><div class="head">Описание</div><p class="pdesc">${b.desc || `Учебен материал по ${catName}.`}</p></div>
       <div class="sec"><div class="head">Информация</div>
@@ -217,6 +229,19 @@
       const b = find(hit('[data-cycle-status]').dataset.cycleStatus);
       if (b) { cycleBookStatus(b); drawRows(); drawPanel(); }
     }
+    if (hit('[data-toggle-fav]')) {
+      const b = find(hit('[data-toggle-fav]').dataset.toggleFav);
+      if (b && typeof window.toggleLawLibFavorite === 'function') {
+        window.toggleLawLibFavorite({ pageId: b.pageId, id: b.id, t: b.t, type: b.type, href: bookUrl(b) });
+        drawRows();
+        drawPanel();
+      }
+    }
+  });
+
+  document.addEventListener('lawlib:favorites-changed', () => {
+    drawRows();
+    drawPanel();
   });
 
   $('pager').addEventListener('change', e => {

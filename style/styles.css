@@ -321,6 +321,140 @@ a.nav:active {
   height: 13px
 }
 
+.pin-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.pin-item .nav.pin {
+  padding: 8px 34px 8px 14px;
+  font-size: 14px;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pin-item .nav.pin svg {
+  width: 14px;
+  height: 14px;
+  color: var(--pur-tx);
+  opacity: 0.85;
+}
+
+.pin-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pin-item.on .nav.pin {
+  background: var(--raised);
+}
+
+.pin-unpin {
+  position: absolute;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--faint);
+  opacity: 0;
+  transition: opacity .15s, background .15s, color .15s;
+}
+
+.pin-unpin svg {
+  width: 13px;
+  height: 13px;
+}
+
+.pin-item:hover .pin-unpin,
+.pin-unpin:focus {
+  opacity: 1;
+}
+
+.pin-unpin:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.pin-empty {
+  font-size: 12.5px;
+  color: var(--faint);
+  padding: 2px 14px;
+  line-height: 1.4;
+}
+
+.fav-pin-btn {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--faint);
+  border: 1px solid transparent;
+  flex: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+
+.fav-pin-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.fav-pin-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.fav-pin-btn.active {
+  color: var(--pur-tx);
+  background: var(--pur-bg);
+  border-color: var(--pur);
+}
+
+.fav-pin-panel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-top: 8px;
+  transition: border-color .15s, background .15s, color .15s;
+}
+
+.fav-pin-panel-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.fav-pin-panel-btn:hover {
+  border-color: var(--pur);
+  background: var(--hover);
+}
+
+.fav-pin-panel-btn.active {
+  background: var(--pur-bg);
+  border-color: var(--pur);
+  color: var(--pur-tx);
+}
+
+.status-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
 main {
   min-width: 0;
   min-height: 0;

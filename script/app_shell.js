@@ -10,7 +10,9 @@
     materials: I('<path d="M12 5v14M5 12h14"></path>'),
     books: I('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>'),
     laws: I('<path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"></path><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"></path><path d="M8 21h8"></path>'),
-    pin: I('<path d="M9 7l-5 5 5 5M15 7l5 5-5 5"></path>'),
+    practice: I('<path d="M14 4l6 6-4 4-6-6 4-4z"></path><path d="M11 7L4 14l6 6 7-7"></path><path d="M3 21h18"></path>'),
+    pin: I('<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>'),
+    x: I('<path d="M6 6l12 12M18 6L6 18"></path>'),
     caret: I('<path d="M6 9l6 6 6-6"></path>'),
     sun: I('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>'),
     moon: I('<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>')
@@ -21,7 +23,8 @@
     modules: [
       { id: 'materials', label: 'Материали', href: 'index.html?type=materials', icon: 'materials', description: 'Записки и лекции' },
       { id: 'books', label: 'Учебници', href: 'index.html?type=books', icon: 'books', description: 'Правни учебници' },
-      { id: 'laws', label: 'Нормативна уредба', href: 'laws.html', icon: 'laws', description: 'Закони, практика и казуси' }
+      { id: 'laws', label: 'Нормативна уредба', href: 'laws.html', icon: 'laws', description: 'Закони, практика и казуси' },
+      { id: 'practice', label: 'Съдебна практика', href: 'practice.html', icon: 'practice', description: 'Тълкувателни решения и практика на КС, ВКС и ВАС' }
     ],
     pinned: [
       { id: 'pin-books', label: 'Библиотека учебници', href: 'index.html?type=books' },
@@ -50,10 +53,88 @@
     }
   };
 
+  const FAV_KEY = 'lawlib_favorites_v1';
+  const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function loadFavorites() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveFavorites(list) {
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  window.getLawLibFavorites = loadFavorites;
+
+  window.isLawLibFavorite = function (pageId) {
+    if (!pageId) return false;
+    return loadFavorites().some(item => item.pageId === pageId);
+  };
+
+  window.toggleLawLibFavorite = function (item) {
+    if (!item || !item.pageId) return false;
+    const list = loadFavorites();
+    const idx = list.findIndex(x => x.pageId === item.pageId);
+    let added = false;
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      list.unshift({
+        pageId: item.pageId,
+        id: item.id ?? '',
+        t: item.t || 'Без заглавие',
+        type: item.type || 'book',
+        href: item.href || `book.html?pageId=${encodeURIComponent(item.pageId)}&type=${item.type === 'material' ? 'materials' : 'books'}`
+      });
+      added = true;
+    }
+    saveFavorites(list);
+    window.renderPinnedSidebar();
+    return added;
+  };
+
+  window.renderPinnedSidebar = function () {
+    const pinnedEl = document.getElementById('pinned');
+    if (!pinnedEl) return;
+    const favs = loadFavorites();
+    const params = new URLSearchParams(location.search);
+    const activePageId = params.get('pageId') || '';
+
+    const itemsHtml = favs.length
+      ? favs.map(item => {
+          const isOn = activePageId && activePageId === item.pageId;
+          return `<div class="pin-item${isOn ? ' on' : ''}">
+            <a class="nav pin" href="${escHtml(item.href)}" title="${escHtml(item.t)}">${SHELL_ICONS.pin}<span class="pin-title">${escHtml(item.t)}</span></a>
+            <button type="button" class="pin-unpin" data-unpin="${escHtml(item.pageId)}" title="Премахни от любими" aria-label="Премахни от любими">${SHELL_ICONS.x}</button>
+          </div>`;
+        }).join('')
+      : `<p class="pin-empty">Няма закачени любими учебници или материали.</p>`;
+
+    pinnedEl.innerHTML = `<div class="label">${SHELL_ICONS.pin} Закачени</div>${itemsHtml}`;
+  };
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-unpin]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const pid = btn.dataset.unpin;
+    const list = loadFavorites().filter(x => x.pageId !== pid);
+    saveFavorites(list);
+    window.renderPinnedSidebar();
+    document.dispatchEvent(new CustomEvent('lawlib:favorites-changed', { detail: { pageId: pid } }));
+  });
+
   window.initAppShell = function (activeModuleId) {
     const cfg = window.LAWLIB_CONFIG;
     const navEl = document.getElementById('nav');
-    const pinnedEl = document.getElementById('pinned');
 
     if (navEl) {
       navEl.innerHTML = cfg.modules.map(m => {
@@ -62,18 +143,7 @@
       }).join('');
     }
 
-    if (pinnedEl) {
-      const hash = location.hash;
-      const search = location.search;
-      const page = location.pathname.split('/').pop() || 'index.html';
-      const current = page + search + hash;
-      pinnedEl.innerHTML = `
-        <div class="label">Бърз достъп ${SHELL_ICONS.caret}</div>
-        ${cfg.pinned.map(p => {
-          const isOn = current === p.href || (page === p.href && !search && !hash);
-          return `<a class="nav pin${isOn ? ' on' : ''}" href="${p.href}" style="text-decoration:none;">${SHELL_ICONS.pin}${p.label}</a>`;
-        }).join('')}`;
-    }
+    window.renderPinnedSidebar();
 
     const currentTheme = document.documentElement.dataset.theme || 'dark';
     window.syncAppTheme(currentTheme, false);

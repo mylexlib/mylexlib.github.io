@@ -1,0 +1,386 @@
+/* =============================================================================
+   СЪДЕБНА ПРАКТИКА — СТИЛОВЕ (визуален модел, сходен с Нормативна уредба)
+   ============================================================================= */
+.pr-main {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pr-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px 48px;
+}
+
+.pr-wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pr-subbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pr-brand h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.pr-brand p {
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+.pr-court-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pr-court-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color .15s, background .15s, color .15s;
+}
+
+.pr-court-tab:hover {
+  border-color: var(--pur);
+  color: var(--text);
+}
+
+.pr-court-tab.active {
+  background: var(--pur-bg);
+  border-color: var(--pur);
+  color: var(--pur-tx);
+}
+
+.pr-court-count {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--dim);
+}
+
+.pr-court-tab.active .pr-court-count {
+  background: rgba(85, 71, 230, .25);
+  color: var(--pur-tx);
+}
+
+.pr-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pr-search {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 12px;
+  height: 38px;
+}
+
+.pr-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.pr-search input::placeholder {
+  color: var(--faint);
+}
+
+.pr-select {
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pr-seg {
+  display: inline-flex;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 2px;
+}
+
+.pr-seg button {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--dim);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pr-seg button.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+}
+
+.pr-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--dim);
+  padding: 0 2px;
+}
+
+/* Single-card stage (similar to laws.html) */
+.pr-stage {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+}
+
+.pr-nav-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: background .15s, border-color .15s, opacity .15s;
+}
+
+.pr-nav-arrow:hover:not(:disabled) {
+  border-color: var(--pur);
+  background: var(--hover);
+}
+
+.pr-nav-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Decision card */
+.pr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pr-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color .15s;
+}
+
+.pr-card.highlight {
+  border-color: var(--pur);
+  box-shadow: 0 0 0 2px var(--pur-bg);
+}
+
+.pr-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pr-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pr-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--text);
+}
+
+.pr-badge.court-ks { background: rgba(91, 124, 240, .18); color: #8aa5ff; }
+.pr-badge.court-vks { background: rgba(59, 176, 143, .18); color: #67d4b3; }
+.pr-badge.court-vas { background: rgba(224, 169, 59, .18); color: #f0c96f; }
+
+:root[data-theme="light"] .pr-badge.court-ks { color: #2f4eb8; }
+:root[data-theme="light"] .pr-badge.court-vks { color: #197a5e; }
+:root[data-theme="light"] .pr-badge.court-vas { color: #9c6c11; }
+
+.pr-badge.status-ok { background: rgba(59, 176, 143, .16); color: #5bc7a5; }
+.pr-badge.status-warn { background: rgba(224, 58, 74, .16); color: #f27c88; }
+
+.pr-case-num {
+  font-size: 12.5px;
+  color: var(--dim);
+  font-weight: 500;
+}
+
+.pr-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.pr-norm-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--pur-bg);
+  color: var(--pur-tx);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.pr-norm-ref:hover {
+  filter: brightness(1.08);
+}
+
+.pr-ruling {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.pr-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.pr-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color .15s, background .15s;
+}
+
+.pr-btn:hover {
+  border-color: var(--pur);
+  background: var(--hover);
+}
+
+.pr-empty {
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--dim);
+}
+
+.pr-empty h3 {
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.pr-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--raised);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  z-index: 100;
+}
+
+.pr-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .pr-scroll {
+    padding: 14px 14px 40px;
+  }
+  .pr-stage {
+    grid-template-columns: 1fr;
+  }
+  .pr-nav-arrow {
+    display: none;
+  }
+  .pr-card {
+    padding: 16px;
+  }
+}

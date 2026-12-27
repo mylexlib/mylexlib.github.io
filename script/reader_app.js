@@ -197,6 +197,18 @@ function renderBookHeader() {
 
   document.title = `${title} — Правна библиотека`;
   $('topbarTitle').textContent = title;
+  updateFavBookButton();
+}
+
+function updateFavBookButton() {
+  const btn = $('favBookBtn');
+  if (!btn || !readerState.pageId || typeof window.isLawLibFavorite !== 'function') return;
+  const active = window.isLawLibFavorite(readerState.pageId);
+  btn.classList.toggle('fav-pin-btn', true);
+  btn.classList.toggle('active', active);
+  btn.title = active ? 'Премахни от любими' : 'Закачи в любими';
+  btn.setAttribute('aria-label', btn.title);
+  btn.setAttribute('aria-pressed', String(active));
 }
 
 function renderToc() {
@@ -491,6 +503,15 @@ $('topNext').addEventListener('click', () => {
 $('tocFilter').addEventListener('input', e => {
   readerState.filter = e.target.value;
   renderToc();
+});
+
+$('favBookBtn')?.addEventListener('click', () => {
+  if (!readerState.pageId || typeof window.toggleLawLibFavorite !== 'function') return;
+  const t = book?.t || $('topbarTitle').textContent || 'Книга';
+  const type = book?.type || (fromIndex ? 'material' : 'book');
+  const href = `book.html?pageId=${encodeURIComponent(readerState.pageId)}${book?.id ? `&id=${book.id}` : ''}&type=${type === 'material' ? 'materials' : 'books'}`;
+  window.toggleLawLibFavorite({ pageId: readerState.pageId, id: book?.id ?? '', t, type, href });
+  updateFavBookButton();
 });
 
 $('outlinePanel').addEventListener('click', e => {
