@@ -11,6 +11,7 @@
     books: I('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>'),
     laws: I('<path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"></path><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"></path><path d="M8 21h8"></path>'),
     practice: I('<path d="M14 4l6 6-4 4-6-6 4-4z"></path><path d="M11 7L4 14l6 6 7-7"></path><path d="M3 21h18"></path>'),
+    cases: I('<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>'),
     pin: I('<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>'),
     x: I('<path d="M6 6l12 12M18 6L6 18"></path>'),
     caret: I('<path d="M6 9l6 6 6-6"></path>'),
@@ -24,7 +25,8 @@
       { id: 'materials', label: 'Материали', href: 'index.html?type=materials', icon: 'materials', description: 'Записки и лекции' },
       { id: 'books', label: 'Учебници', href: 'index.html?type=books', icon: 'books', description: 'Правни учебници' },
       { id: 'laws', label: 'Нормативна уредба', href: 'laws.html', icon: 'laws', description: 'Закони, практика и казуси' },
-      { id: 'practice', label: 'Съдебна практика', href: 'practice.html', icon: 'practice', description: 'Тълкувателни решения и практика на КС, ВКС и ВАС' }
+      { id: 'practice', label: 'Съдебна практика', href: 'practice.html', icon: 'practice', description: 'Тълкувателни решения и практика на КС, ВКС и ВАС' },
+      { id: 'cases', label: 'Казуси', href: 'cases.html', icon: 'cases', description: 'Правни казуси (в разработка)' }
     ],
     pinned: [
       { id: 'pin-books', label: 'Библиотека учебници', href: 'index.html?type=books' },

@@ -145,7 +145,7 @@ svg {
 .body {
   display: grid;
   grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: 215px 1fr 475px;
+  grid-template-columns: 260px 1fr 475px;
   min-height: 0;
   transition: grid-template-columns .45s var(--spring)
 }
@@ -155,7 +155,7 @@ svg {
 }
 
 .body.no-r {
-  grid-template-columns: 215px 1fr 0
+  grid-template-columns: 260px 1fr 0
 }
 
 .body.no-l.no-r {
@@ -169,7 +169,16 @@ aside {
 
 .left {
   padding: 20px 12px;
-  border-right: 1px solid var(--line)
+  border-right: 1px solid var(--line);
+  width: 100%;
+  overflow-x: hidden;
+  transition: padding .3s, border-color .3s
+}
+
+.body.no-l .left {
+  padding-left: 0;
+  padding-right: 0;
+  border-color: transparent
 }
 
 .right {
