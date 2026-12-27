@@ -1,3 +1,4 @@
+@layer lexflex {
     :root {
       --bg-app: #eef2f6;
       --bg-surface: #ffffff;
@@ -2560,3 +2561,4 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+}

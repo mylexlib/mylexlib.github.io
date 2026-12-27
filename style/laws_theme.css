@@ -32,28 +32,8 @@
   --neutral-text: var(--text);
 }
 
-/* Restore LawLibUi shell layout over lex-flex globals */
-body {
-  display: block;
-  overflow: hidden;
-  height: 100%;
-  min-height: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-
-header.topbar {
-  background-color: transparent;
-  color: var(--dim);
-  padding: 0 14px;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  gap: 6px;
-  border-bottom: 1px solid var(--line);
-  position: static;
-  z-index: auto;
-}
+/* lex-flex/style.css is isolated inside @layer lexflex, so unlayered
+   rules in style/styles.css and style/laws_theme.css always take precedence. */
 
 .laws-main {
   display: flex;
