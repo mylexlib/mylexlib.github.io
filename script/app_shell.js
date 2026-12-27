@@ -19,12 +19,12 @@
   window.LAWLIB_CONFIG = {
     appTitle: 'Правна Библиотека',
     modules: [
-      { id: 'materials', label: 'Материали', href: 'index.html', icon: 'materials', description: 'Записки и лекции' },
-      { id: 'books', label: 'Учебници', href: 'books.html', icon: 'books', description: 'Правни учебници' },
+      { id: 'materials', label: 'Материали', href: 'index.html?type=materials', icon: 'materials', description: 'Записки и лекции' },
+      { id: 'books', label: 'Учебници', href: 'index.html?type=books', icon: 'books', description: 'Правни учебници' },
       { id: 'laws', label: 'Нормативна уредба', href: 'laws.html', icon: 'laws', description: 'Закони, практика и казуси' }
     ],
     pinned: [
-      { id: 'pin-books', label: 'Библиотека учебници', href: 'books.html' },
+      { id: 'pin-books', label: 'Библиотека учебници', href: 'index.html?type=books' },
       { id: 'pin-krb', label: 'КРБ & Практика на КС', href: 'laws.html#law=krb' },
       { id: 'pin-gpk', label: 'Граждански процес (ГПК)', href: 'laws.html#law=gpk' },
       { id: 'pin-zzd', label: 'Закон за задълженията (ЗЗД)', href: 'laws.html#law=zzd' }
@@ -64,11 +64,13 @@
 
     if (pinnedEl) {
       const hash = location.hash;
+      const search = location.search;
       const page = location.pathname.split('/').pop() || 'index.html';
+      const current = page + search + hash;
       pinnedEl.innerHTML = `
         <div class="label">Бърз достъп ${SHELL_ICONS.caret}</div>
         ${cfg.pinned.map(p => {
-          const isOn = (page + hash) === p.href || (page === p.href && !hash);
+          const isOn = current === p.href || (page === p.href && !search && !hash);
           return `<a class="nav pin${isOn ? ' on' : ''}" href="${p.href}" style="text-decoration:none;">${SHELL_ICONS.pin}${p.label}</a>`;
         }).join('')}`;
     }

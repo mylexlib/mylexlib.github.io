@@ -15,7 +15,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 2,
@@ -33,7 +34,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 3,
@@ -51,7 +53,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 4,
@@ -69,7 +72,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 5,
@@ -87,7 +91,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 6,
@@ -105,7 +110,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 7,
@@ -123,7 +129,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 8,
@@ -141,7 +148,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 9,
@@ -159,7 +167,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 10,
@@ -177,7 +186,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 11,
@@ -195,7 +205,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 12,
@@ -213,7 +224,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 13,
@@ -231,7 +243,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 14,
@@ -249,7 +262,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 15,
@@ -267,7 +281,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 16,
@@ -289,7 +304,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 17,
@@ -307,7 +323,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 18,
@@ -325,7 +342,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 19,
@@ -347,7 +365,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 20,
@@ -365,7 +384,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 21,
@@ -387,7 +407,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 22,
@@ -409,7 +430,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 23,
@@ -427,7 +449,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 24,
@@ -445,7 +468,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 25,
@@ -467,7 +491,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 26,
@@ -489,7 +514,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 27,
@@ -507,7 +533,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 28,
@@ -529,7 +556,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 29,
@@ -551,7 +579,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 30,
@@ -573,7 +602,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 31,
@@ -591,7 +621,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 32,
@@ -609,7 +640,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 33,
@@ -631,7 +663,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 34,
@@ -653,7 +686,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 35,
@@ -671,7 +705,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 36,
@@ -693,7 +728,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 37,
@@ -711,7 +747,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 38,
@@ -729,7 +766,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 39,
@@ -747,7 +785,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "material"
   },
   {
     "id": 40,
@@ -769,7 +808,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 41,
@@ -791,7 +831,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 42,
@@ -813,7 +854,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 43,
@@ -835,7 +877,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 44,
@@ -853,7 +896,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 45,
@@ -875,7 +919,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 46,
@@ -897,7 +942,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 47,
@@ -915,7 +961,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 48,
@@ -937,7 +984,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 49,
@@ -959,7 +1007,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 50,
@@ -981,7 +1030,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 51,
@@ -1003,7 +1053,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 52,
@@ -1025,7 +1076,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 53,
@@ -1047,7 +1099,8 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   },
   {
     "id": 54,
@@ -1069,6 +1122,7 @@ const BOOKS = [
     "p": "ar",
     "ago": "12 days ago",
     "n": 0,
-    "lastEdited": ""
+    "lastEdited": "",
+    "type": "book"
   }
 ];

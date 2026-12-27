@@ -3,10 +3,14 @@
 // Конфигурира се чрез window.LIBRARY_CONFIG = { mode, fromParam, rowAction }
 // =============================================================================
 (function () {
-  const CFG = window.LIBRARY_CONFIG || { mode: 'books', fromParam: '', rowAction: 'panel' };
+  const CFG = window.LIBRARY_CONFIG || { mode: 'books', typeFilter: '', fromParam: '', rowAction: 'panel' };
   const isMaterials = CFG.mode === 'materials';
   const itemNoun = isMaterials ? 'материал' : 'книга';
   const itemPlural = isMaterials ? 'материали' : 'книги';
+  const VISIBLE_BOOKS = CFG.typeFilter
+    ? BOOKS.filter(b => b.type === CFG.typeFilter)
+    : BOOKS;
+  document.title = `${isMaterials ? 'Материали' : 'Учебници'} — Правна библиотека`;
 
   const I = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
   const ICON = {
@@ -27,7 +31,7 @@
   };
 
   const CAT_PALETTE = ['#5b7cf0', '#9b6cf6', '#3bb08f', '#e0607e', '#e0a93b', '#3f7ccc', '#2f9e7a', '#c9843f'];
-  const LEGAL_CATS = [...new Set(BOOKS.map(b => b.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'bg'));
+  const LEGAL_CATS = [...new Set(VISIBLE_BOOKS.map(b => b.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'bg'));
   const catColor = name => CAT_PALETTE[Math.max(0, LEGAL_CATS.indexOf(name)) % CAT_PALETTE.length];
   const catShort = name => (name || 'П').split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
@@ -63,7 +67,7 @@
 
   const cover = b => `<div class="cv" style="background:${b.bg};color:${b.fg};background-size:cover;"></div>`;
   const bookUrl = b => {
-    const extra = CFG.fromParam ? `&from=${encodeURIComponent(CFG.fromParam)}` : '';
+    const extra = CFG.fromParam ? `&type=${encodeURIComponent(CFG.fromParam)}` : '';
     return `book.html?pageId=${encodeURIComponent(b.pageId)}&id=${b.id}${extra}`;
   };
   const card = b => `<article class="bk" data-book="${b.id}" tabindex="0" role="link" aria-label="${b.t}"><a class="bk-link" href="${bookUrl(b)}">${cover(b)}<p class="bt">${b.t}</p><p class="ba">${b.a || ''}</p><p class="br">${fmt(b.r)}</p></a></article>`;
@@ -109,7 +113,7 @@
     t.style.left = c.scrollLeft / w * 100 + '%';
   };
   const drawCar = () => {
-    const list = BOOKS.filter(matches);
+    const list = VISIBLE_BOOKS.filter(matches);
     $('car').innerHTML = (state.tab === 'new' ? [...list].reverse() : list).map(card).join('') || `<p class="empty">Няма намерени ${itemPlural}</p>`;
     $('car').scrollTo({ left: 0 });
     thumb();
@@ -131,7 +135,7 @@
     </nav>`;
   };
   const drawRows = () => {
-    const list = BOOKS.filter(matches).sort((a, b) => state.dir * a.t.localeCompare(b.t) || a.id - b.id);
+    const list = VISIBLE_BOOKS.filter(matches).sort((a, b) => state.dir * a.t.localeCompare(b.t) || a.id - b.id);
     const pages = Math.max(1, Math.ceil(list.length / state.size));
     state.page = Math.min(Math.max(1, state.page), pages);
     const start = (state.page - 1) * state.size;
@@ -161,7 +165,7 @@
 
   const drawPanel = () => {
     if (CFG.rowAction !== 'panel') return;
-    const b = BOOKS.find(x => x.id === state.sel);
+    const b = VISIBLE_BOOKS.find(x => x.id === state.sel);
     $('right').innerHTML = `<div class="rin">${b ? panelHTML(b) : `<div class="phead"><span>Детайли</span><button class="ib" data-close aria-label="Затвори">${ICON.x}</button></div><div class="pempty">${ICON.doc}<p>${PANEL_EMPTY}</p></div>`}</div>`;
   };
   drawPanel();
@@ -180,7 +184,7 @@
 
   const wide = () => matchMedia('(min-width:1181px)').matches;
   const setPanel = open => wide() ? body.classList.toggle('no-r', !open) : body.classList.toggle('show-r', open);
-  const find = id => BOOKS.find(b => b.id === +id);
+  const find = id => VISIBLE_BOOKS.find(b => b.id === +id);
 
   const handleRowActivate = id => {
     const b = find(id);

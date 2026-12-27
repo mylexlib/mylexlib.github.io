@@ -132,6 +132,14 @@ async function saveCover(page) {
 
 // ---------- extraction (unified catalog schema) ----------
 
+function resolveItemType(properties, author) {
+  const explicit = getPropertyText(properties['Тип']).toLowerCase();
+  if (explicit === 'book' || explicit.includes('учебник') || explicit.includes('книг')) return 'book';
+  if (explicit === 'material' || explicit.includes('материал') || explicit.includes('лекц') || explicit.includes('записк')) return 'material';
+  if (!author || author.includes('Паисий') || author.includes('ПУ ')) return 'material';
+  return 'book';
+}
+
 function normalizeRecord(page, index, cover) {
   const el = page.properties || {};
   const title = getPageTitle(el, page.id);
@@ -139,10 +147,12 @@ function normalizeRecord(page, index, cover) {
   const desc = getPropertyText(el[DESC_PROPERTY]);
   const category = getPropertyText(el['институт']) || DEFAULT_CAT;
   const rating = el['Оценка']?.number;
+  const type = resolveItemType(el, author);
 
   return {
     id: index,
     pageId: page.id,
+    type: type,
     t: title,
     a: author,
     desc: desc,

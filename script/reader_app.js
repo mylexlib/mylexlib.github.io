@@ -162,9 +162,10 @@ function renderMarkdown(md) {
 const params = new URLSearchParams(location.search);
 const pageId = params.get('pageId') || '';
 const bookIdParam = params.get('id');
-const fromIndex = params.get('from') === 'index';
+const typeParam = params.get('type') || '';
+const fromIndex = params.get('from') === 'index' || typeParam === 'materials';
 
-$('backLink').href = fromIndex ? 'index.html' : 'books.html';
+$('backLink').href = fromIndex ? 'index.html?type=materials' : 'index.html?type=books';
 
 const book = (typeof BOOKS !== 'undefined')
   ? (BOOKS.find(b => b.pageId === pageId) || BOOKS.find(b => String(b.id) === String(bookIdParam)))
