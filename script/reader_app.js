@@ -170,8 +170,13 @@ const book = (typeof BOOKS !== 'undefined')
   ? (BOOKS.find(b => b.pageId === pageId) || BOOKS.find(b => String(b.id) === String(bookIdParam)))
   : null;
 
+const CONTEXT_BASE_PATHS = fromIndex
+  ? ['@context/lectures', '@context/books']
+  : ['@context/books', '@context/lectures'];
+
 const readerState = {
   pageId: pageId || book?.pageId || '',
+  contentBase: CONTEXT_BASE_PATHS[0],
   meta: null,
   flat: [],       // [{ chIdx, pgIdx, folder, page }]
   activeFlatIdx: 0,
@@ -293,7 +298,7 @@ async function openFlatIndex(flatIdx) {
     const bundleText = window.CONTENT_REGISTRY?.[readerState.pageId]?.files?.[item.page.file];
     let mdText = bundleText;
     if (typeof mdText !== 'string') {
-      const res = await fetch(`content/${encodeURIComponent(readerState.pageId)}/${encodeRelPath(item.page.file)}`);
+      const res = await fetch(`${readerState.contentBase}/${encodeURIComponent(readerState.pageId)}/${encodeRelPath(item.page.file)}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       mdText = await res.text();
     }
@@ -358,16 +363,39 @@ function showMissingContent(reason) {
     </div>`;
 }
 
-function loadBookBundle(pid) {
+function loadBookBundle(pid, basePath) {
   if (window.CONTENT_REGISTRY?.[pid]) return Promise.resolve(window.CONTENT_REGISTRY[pid]);
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = `content/${encodeURIComponent(pid)}/bundle.js`;
+    s.src = `${basePath}/${encodeURIComponent(pid)}/bundle.js`;
     s.async = true;
     s.onload = () => window.CONTENT_REGISTRY?.[pid] ? resolve(window.CONTENT_REGISTRY[pid]) : reject(new Error('Празен bundle'));
     s.onerror = () => reject(new Error('Няма bundle.js'));
     document.head.appendChild(s);
   });
+}
+
+async function resolveBookContent(pid) {
+  if (window.CONTENT_REGISTRY[pid]?.meta) {
+    return { base: readerState.contentBase, meta: window.CONTENT_REGISTRY[pid].meta };
+  }
+  for (const base of CONTEXT_BASE_PATHS) {
+    try {
+      const res = await fetch(`${base}/${encodeURIComponent(pid)}/meta.json`);
+      if (res.ok) {
+        return { base, meta: await res.json() };
+      }
+    } catch (fetchErr) {
+      // Fallback to offline bundle.js in this base folder
+    }
+    try {
+      const bundle = await loadBookBundle(pid, base);
+      return { base, meta: bundle.meta };
+    } catch (bundleErr) {
+      // Try next base path
+    }
+  }
+  throw new Error('Съдържанието не е намерено в @context/books/ или @context/lectures/.');
 }
 
 async function init() {
@@ -384,17 +412,9 @@ async function init() {
   renderBookHeader();
 
   try {
-    let meta = window.CONTENT_REGISTRY[readerState.pageId]?.meta || null;
-    if (!meta) {
-      try {
-        const res = await fetch(`content/${encodeURIComponent(readerState.pageId)}/meta.json`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        meta = await res.json();
-      } catch (fetchErr) {
-        const bundle = await loadBookBundle(readerState.pageId);
-        meta = bundle.meta;
-      }
-    }
+    const resolved = await resolveBookContent(readerState.pageId);
+    readerState.contentBase = resolved.base;
+    const meta = resolved.meta;
     readerState.meta = meta;
 
     const flat = [];
@@ -435,7 +455,7 @@ async function init() {
   } catch (err) {
     const hint = location.protocol === 'file:'
       ? 'Отворете приложението през локален уеб сървър (HTTP), за да могат да се зареждат meta.json и markdown файловете.'
-      : `За тази книга (pageId: ${readerState.pageId}) все още няма добавено съдържание в папка content/.`;
+      : `За тази книга (pageId: ${readerState.pageId}) все още няма добавено съдържание в папка @context/books/ или @context/lectures/.`;
     showMissingContent(hint);
   }
 }

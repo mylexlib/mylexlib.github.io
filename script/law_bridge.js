@@ -17,7 +17,7 @@
     };
   }
 
-  const LEX_BASE = 'lex-flex/';
+  const LEX_BASE = '@context/laws/';
   const scriptPromises = {};
 
   function loadScriptOnce(relPath) {
