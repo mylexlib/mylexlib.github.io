@@ -278,7 +278,7 @@ const BOOKS = [
     "category": "Гражданско право и процес",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/gpp-3ecae491.jpg)",
+    "bg": "url(@context/covers/gpp-3ecae491.jpg)",
     "cover": {
       "name": "gpp",
       "ext": ".jpg",
@@ -336,7 +336,7 @@ const BOOKS = [
     "category": "Международно право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/9789548933155-3deae491.jpg)",
+    "bg": "url(@context/covers/9789548933155-3deae491.jpg)",
     "cover": {
       "name": "9789548933155",
       "ext": ".jpg",
@@ -376,7 +376,7 @@ const BOOKS = [
     "category": "Конституционно право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/66591-3d1ae491.jpeg)",
+    "bg": "url(@context/covers/66591-3d1ae491.jpeg)",
     "cover": {
       "name": "66591",
       "ext": ".jpeg",
@@ -398,7 +398,7 @@ const BOOKS = [
     "category": "Облигационно право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/облигационно-право-калайджиев-8-1-3d1ae491.jpg)",
+    "bg": "url(@context/covers/облигационно-право-калайджиев-8-1-3d1ae491.jpg)",
     "cover": {
       "name": "облигационно-право-калайджиев-8-1",
       "ext": ".jpg",
@@ -456,7 +456,7 @@ const BOOKS = [
     "category": "Гражданско право и процес",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/gpp-3cfae491.jpg)",
+    "bg": "url(@context/covers/gpp-3cfae491.jpg)",
     "cover": {
       "name": "gpp",
       "ext": ".jpg",
@@ -478,7 +478,7 @@ const BOOKS = [
     "category": "Наказателно право и процес",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/korica_9-3ceae491.jpg)",
+    "bg": "url(@context/covers/korica_9-3ceae491.jpg)",
     "cover": {
       "name": "korica_9",
       "ext": ".jpg",
@@ -518,7 +518,7 @@ const BOOKS = [
     "category": "ИБДП",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/103790-3c6ae491.jpeg)",
+    "bg": "url(@context/covers/103790-3c6ae491.jpeg)",
     "cover": {
       "name": "103790",
       "ext": ".jpeg",
@@ -540,7 +540,7 @@ const BOOKS = [
     "category": "ИБДП",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/istoriya-na-balgarskata-srednovekovna-darzhava-i-pravo-120-1-3c3ae491.jpg)",
+    "bg": "url(@context/covers/istoriya-na-balgarskata-srednovekovna-darzhava-i-pravo-120-1-3c3ae491.jpg)",
     "cover": {
       "name": "istoriya-na-balgarskata-srednovekovna-darzhava-i-pravo-120-1",
       "ext": ".jpg",
@@ -562,7 +562,7 @@ const BOOKS = [
     "category": "ИБДП",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/2-23-3c3ae491.jpg)",
+    "bg": "url(@context/covers/2-23-3c3ae491.jpg)",
     "cover": {
       "name": "2-23",
       "ext": ".jpg",
@@ -620,7 +620,7 @@ const BOOKS = [
     "category": "ОТП",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/обща-теория-на-правото-1-3adae491.jpg)",
+    "bg": "url(@context/covers/обща-теория-на-правото-1-3adae491.jpg)",
     "cover": {
       "name": "обща-теория-на-правото-1",
       "ext": ".jpg",
@@ -642,7 +642,7 @@ const BOOKS = [
     "category": "ОТП",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/lekcii-po-obshta-teoria-na-pravoto-ciela-daniel-vulchev-1-3adae491.jpg)",
+    "bg": "url(@context/covers/lekcii-po-obshta-teoria-na-pravoto-ciela-daniel-vulchev-1-3adae491.jpg)",
     "cover": {
       "name": "lekcii-po-obshta-teoria-na-pravoto-ciela-daniel-vulchev-1",
       "ext": ".jpg",
@@ -682,7 +682,7 @@ const BOOKS = [
     "category": "Осигурително право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/осигурително-право-от-васил-мръчков-7-360x500-1-1-3adae491.jpg)",
+    "bg": "url(@context/covers/осигурително-право-от-васил-мръчков-7-360x500-1-1-3adae491.jpg)",
     "cover": {
       "name": "осигурително-право-от-васил-мръчков-7-360x500-1-1",
       "ext": ".jpg",
@@ -758,7 +758,7 @@ const BOOKS = [
     "category": "Наследствено право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/nasledstveno-pravo-3acae491.jpg)",
+    "bg": "url(@context/covers/nasledstveno-pravo-3acae491.jpg)",
     "cover": {
       "name": "nasledstveno-pravo",
       "ext": ".jpg",
@@ -780,7 +780,7 @@ const BOOKS = [
     "category": "Наказателно право и процес",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/Nakazatelen-процес-RB-3acae491.jpg)",
+    "bg": "url(@context/covers/Nakazatelen-процес-RB-3acae491.jpg)",
     "cover": {
       "name": "Nakazatelen-процес-RB",
       "ext": ".jpg",
@@ -802,7 +802,7 @@ const BOOKS = [
     "category": "Международно право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/mezhdunarodno-chastno-pravo-3acae491.jpg)",
+    "bg": "url(@context/covers/mezhdunarodno-chastno-pravo-3acae491.jpg)",
     "cover": {
       "name": "mezhdunarodno-chastno-pravo",
       "ext": ".jpg",
@@ -824,7 +824,7 @@ const BOOKS = [
     "category": "Международно право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/korica_mp-1-3acae491.jpg)",
+    "bg": "url(@context/covers/korica_mp-1-3acae491.jpg)",
     "cover": {
       "name": "korica_mp-1",
       "ext": ".jpg",
@@ -864,7 +864,7 @@ const BOOKS = [
     "category": "Конституционно право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/konstitucionno-pravo-fin_1-1-3acae491.jpg)",
+    "bg": "url(@context/covers/konstitucionno-pravo-fin_1-1-3acae491.jpg)",
     "cover": {
       "name": "konstitucionno-pravo-fin_1-1",
       "ext": ".jpg",
@@ -886,7 +886,7 @@ const BOOKS = [
     "category": "Административно право и процес",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/административно-право-на-република-българия-обща-част-1-3acae491.jpg)",
+    "bg": "url(@context/covers/административно-право-на-република-българия-обща-част-1-3acae491.jpg)",
     "cover": {
       "name": "административно-право-на-република-българия-обща-част-1",
       "ext": ".jpg",
@@ -926,7 +926,7 @@ const BOOKS = [
     "category": "Вещно право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/korica-kniga-uchebnik-veshtno-pravo-1-3acae491.jpg)",
+    "bg": "url(@context/covers/korica-kniga-uchebnik-veshtno-pravo-1-3acae491.jpg)",
     "cover": {
       "name": "korica-kniga-uchebnik-veshtno-pravo-1",
       "ext": ".jpg",
@@ -948,7 +948,7 @@ const BOOKS = [
     "category": "Данъчно право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/korica_2_4-3acae491.jpg)",
+    "bg": "url(@context/covers/korica_2_4-3acae491.jpg)",
     "cover": {
       "name": "korica_2_4",
       "ext": ".jpg",
@@ -970,7 +970,7 @@ const BOOKS = [
     "category": "Гражданско право и процес",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/gp-3acae491.jpg)",
+    "bg": "url(@context/covers/gp-3acae491.jpg)",
     "cover": {
       "name": "gp",
       "ext": ".jpg",
@@ -992,7 +992,7 @@ const BOOKS = [
     "category": "Гражданско право и процес",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/tadzher-1-202x300-1-1-3acae491.jpg)",
+    "bg": "url(@context/covers/tadzher-1-202x300-1-1-3acae491.jpg)",
     "cover": {
       "name": "tadzher-1-202x300-1-1",
       "ext": ".jpg",
@@ -1014,7 +1014,7 @@ const BOOKS = [
     "category": "Финансово право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/finansovo-pravo-9789542825005-ciela-3acae491.jpg)",
+    "bg": "url(@context/covers/finansovo-pravo-9789542825005-ciela-3acae491.jpg)",
     "cover": {
       "name": "finansovo-pravo-9789542825005-ciela",
       "ext": ".jpg",
@@ -1036,7 +1036,7 @@ const BOOKS = [
     "category": "Финансово право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/korica_15-3acae491.jpg)",
+    "bg": "url(@context/covers/korica_15-3acae491.jpg)",
     "cover": {
       "name": "korica_15",
       "ext": ".jpg",
@@ -1058,7 +1058,7 @@ const BOOKS = [
     "category": "Финансово право",
     "r": 4.5,
     "fg": "#1b1b1b",
-    "bg": "url(covers/Finansovo-pravo_2025_Obshta-chast-1600x1600h-3acae491.jpeg)",
+    "bg": "url(@context/covers/Finansovo-pravo_2025_Obshta-chast-1600x1600h-3acae491.jpeg)",
     "cover": {
       "name": "Finansovo-pravo_2025_Obshta-chast-1600x1600h",
       "ext": ".jpeg",
