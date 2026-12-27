@@ -31,7 +31,7 @@
   - API: `getLawLibFavorites()`, `isLawLibFavorite(pageId)`, `toggleLawLibFavorite(item)`, `renderPinnedSidebar()` и събитието `lawlib:favorites-changed`.
   - Закачане/премахване работи от таблицата, детайлния панел (`script/library_app.js`), горната лента на четеца (`book.html`) и с бутона `×` при hover в `#pinned`.
 - **`syncAppTheme(theme, save)`** синхронизира светлата/тъмната тема (`data-theme="light" | "dark"`) между всички модули чрез `localStorage` ключовете `theme` и `krb_pro_theme_v1`.
-- **Ширина на страничната лента:** `.body` използва `grid-template-columns: 260px 1fr 475px;` (`.body.no-r`: `260px 1fr 0;`), а `.left` е с `width: 100%` (без инлайн `width`), така че не припокрива съдържанието и се свива чисто при `.body.no-l` и на мобилни екрани.
+- **Ширина на страничната лента:** `.body` използва `grid-template-columns: 300px 1fr 475px;` (`.body.no-r`: `300px 1fr 0;`, `@media (max-width: 1180px)`: `300px 1fr 0;`), а `.left` е с `width: 100%` (без инлайн `width`), така че не припокрива съдържанието и се свива чисто при `.body.no-l` и на мобилни екрани.
 
 ---
 
@@ -110,4 +110,4 @@
    - В `@extractors/*/script.js` има fallback с директно записан `NOTION_API_KEY`; препоръчително е токенът да се завърти (rotate) в Notion и да се подава само чрез environment променлива.
 
 5. **~~Глобален обхват на `lex-flex/style.css`~~ (Решено)**
-   - Изолиран в `@layer lexflex`, а припокриването на страничната лента в `laws.html` е отстранено чрез синхронизиране на `.body` колоната на `260px`.
+   - Изолиран в `@layer lexflex`, а припокриването на страничната лента в `laws.html` е отстранено чрез синхронизиране на `.body` колоната на `300px`.

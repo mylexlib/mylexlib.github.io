@@ -145,7 +145,7 @@ svg {
 .body {
   display: grid;
   grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: 260px 1fr 475px;
+  grid-template-columns: 300px 1fr 475px;
   min-height: 0;
   transition: grid-template-columns .45s var(--spring)
 }
@@ -155,7 +155,7 @@ svg {
 }
 
 .body.no-r {
-  grid-template-columns: 260px 1fr 0
+  grid-template-columns: 300px 1fr 0
 }
 
 .body.no-l.no-r {
@@ -462,6 +462,149 @@ a.nav:active {
   align-items: center;
   gap: 8px;
   justify-content: space-between;
+}
+
+.view-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.vs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--dim);
+  transition: background .15s, color .15s;
+}
+
+.vs-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vs-btn:hover {
+  color: var(--text);
+}
+
+.vs-btn.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+}
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.lib-gcard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  animation: pop .35s var(--spring) backwards;
+  transition: transform .25s var(--spring), border-color .2s, box-shadow .2s;
+}
+
+.lib-gcard:hover {
+  transform: translateY(-2px);
+  border-color: var(--faint);
+}
+
+.lib-gcard.sel {
+  border-color: var(--pur);
+  box-shadow: 0 0 0 3px var(--pur-bg);
+}
+
+.lib-gcard-cover {
+  position: relative;
+}
+
+.lib-gcard-pin {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(23, 23, 22, 0.72);
+  backdrop-filter: blur(4px);
+  border-radius: 8px;
+}
+
+:root[data-theme="light"] .lib-gcard-pin {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.lib-gcard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.lib-gcard-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.load-more-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 13.5px;
+}
+
+.lm-info b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.lm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--pur);
+  background: var(--pur-bg);
+  color: var(--pur-tx);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background .15s, color .15s, transform .1s;
+}
+
+.lm-btn:hover {
+  background: var(--pur);
+  color: #fff;
+}
+
+.lm-done {
+  font-size: 13px;
+  color: var(--faint);
 }
 
 main {
@@ -1144,7 +1287,7 @@ main {
 
 @media (max-width:1180px) {
   .body {
-    grid-template-columns: 215px 1fr 0
+    grid-template-columns: 300px 1fr 0
   }
 
   .body.no-l {

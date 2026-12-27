@@ -28,6 +28,8 @@
     moon: I('<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>'),
     x: I('<path d="M6 6l12 12M18 6L6 18"/>'),
     pin: I('<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>'),
+    listView: I('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+    gridView: I('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
     sort: I('<path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/>')
   };
 
@@ -38,7 +40,7 @@
 
   const STATUS_KEY = 'lawlib_reading_status_v1';
   const loadStatuses = () => { try { return JSON.parse(localStorage.getItem(STATUS_KEY) || '{}'); } catch (e) { return {}; } };
-  const saveStatuses = map => { try { localStorage.setItem(STATUS_KEY, JSON.stringify(map)); } catch (e) {} };
+  const saveStatuses = map => { try { localStorage.setItem(STATUS_KEY, JSON.stringify(map)); } catch (e) { } };
   const readingStatusMap = loadStatuses();
 
   const getReaderPos = pageId => {
@@ -58,10 +60,19 @@
     saveStatuses(readingStatusMap);
   };
 
+  const VIEW_KEY = 'lawlib_catalog_view_v1';
+  const loadView = () => {
+    try {
+      const v = localStorage.getItem(VIEW_KEY);
+      return v === 'grid' || v === 'list' ? v : 'list';
+    } catch (e) { return 'list'; }
+  };
+  const saveView = v => { try { localStorage.setItem(VIEW_KEY, v); } catch (e) { } };
+
   const TABS = [['rec', 'Препоръчани'], ['new', 'Последно добавени']];
-  const PANEL_EMPTY = `Изберете ${itemNoun} от таблицата, за да видите детайлите тук.`;
-  const PAGE_SIZES = [5, 8, 10, 15];
-  const state = { tab: 'rec', q: '', cat: '', dir: 0, page: 1, size: 8, sel: null };
+  const PANEL_EMPTY = `Изберете ${itemNoun} от списъка, за да видите детайлите тук.`;
+  const LOAD_STEP = 12;
+  const state = { tab: 'rec', q: '', cat: '', dir: 0, limit: LOAD_STEP, view: loadView(), sel: null };
 
   const $ = id => document.getElementById(id);
   const fmt = r => `${String(r).replace('.', ',')}<span>/5</span>`;
@@ -98,19 +109,44 @@
       <div class="status-cell">${status(b)}${pinBtn(b)}</div></div>`;
   };
 
+  const gridCardHTML = (b, i) => {
+    const catName = b.category || 'Право';
+    const color = catColor(catName);
+    return `<article class="lib-gcard${b.id === state.sel ? ' sel' : ''}" data-row="${b.id}" tabindex="0" style="animation-delay:${i * 25}ms">
+      <div class="lib-gcard-cover">
+        ${cover(b)}
+        <div class="lib-gcard-pin">${pinBtn(b)}</div>
+      </div>
+      <div class="lib-gcard-body">
+        <p class="bt">${b.t}</p>
+        <p class="ba">${b.a || ''}</p>
+        <div class="lib-gcard-meta">
+          <span class="rt">${fmt(b.r)}</span>
+          <span class="cat" title="${catName}"><span class="dot" style="background:${color}33;color:${color}">${catShort(catName)}</span></span>
+        </div>
+      </div>
+    </article>`;
+  };
+
+  //     <div class="ctl"><button class="ib" id="prev" aria-label="Предишни">${ICON.arrL}</button><div class="track"><i id="thumb"></i></div><button class="ib" id="next" aria-label="Следващи">${ICON.arrR}</button></div>
+
   $('lib').innerHTML = `
     <div class="filters">
       <label class="search"><input id="q" placeholder="Търсене по заглавие или автор" autocomplete="off">${ICON.search}</label>
       <div class="sel"><select id="cat"><option value="">Всички категории</option>${LEGAL_CATS.map(c => `<option value="${c}">${c}</option>`).join('')}</select>${ICON.caret}</div>
+      <div class="view-switch" role="group" aria-label="Начин на показване">
+        <button type="button" class="vs-btn" data-view="list" title="Списък" aria-label="Списък">${ICON.listView}<span>Списък</span></button>
+        <button type="button" class="vs-btn" data-view="grid" title="Грид" aria-label="Грид">${ICON.gridView}<span>Грид</span></button>
+      </div>
     </div>
     <div class="tabs" id="tabs"></div>
     <div class="car" id="car"></div>
-    <div class="ctl"><button class="ib" id="prev" aria-label="Предишни">${ICON.arrL}</button><div class="track"><i id="thumb"></i></div><button class="ib" id="next" aria-label="Следващи">${ICON.arrR}</button></div>
-    <div class="tw"><div class="tbl">
+    <div class="tw" id="listWrap"><div class="tbl">
       <div class="g th"><button data-sort>Заглавие ${ICON.sort}</button><span>Оценка</span><span>Категория</span><span>Статус</span></div>
       <div id="rows"></div>
     </div></div>
-    <div class="pager" id="pager"></div>`;
+    <div class="lib-grid" id="gridWrap" style="display:none;"></div>
+    <div class="load-more-bar" id="loadMoreBar"></div>`;
 
   const matches = b => (!state.cat || b.category === state.cat) && (b.t + ' ' + (b.a || '')).toLowerCase().includes(state.q);
   const drawTabs = () => $('tabs').innerHTML = TABS.map(([k, t]) => `<button class="tab${state.tab === k ? ' on' : ''}" data-tab="${k}">${t}</button>`).join('');
@@ -125,34 +161,46 @@
     $('car').scrollTo({ left: 0 });
     thumb();
   };
-  const pageList = (cur, total) => {
-    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
-    const set = new Set([1, total, cur - 1, cur, cur + 1]);
-    const nums = [...set].filter(n => n >= 1 && n <= total).sort((a, b) => a - b);
-    return nums.flatMap((n, i) => i && n - nums[i - 1] > 1 ? ['…', n] : [n]);
-  };
-  const pagerHTML = (total, pages) => {
-    const from = total ? (state.page - 1) * state.size + 1 : 0;
-    const to = Math.min(total, state.page * state.size);
-    return `<div class="per">Редове на страница <select id="size">${PAGE_SIZES.map(n => `<option${n === state.size ? ' selected' : ''}>${n}</option>`).join('')}</select><span>${from}–${to} от ${total}</span></div>
-    <nav class="pages" aria-label="Pagination">
-      <button class="pg" data-page="${state.page - 1}" ${state.page <= 1 ? 'disabled' : ''} aria-label="Previous page">${ICON.back}</button>
-      ${pageList(state.page, pages).map(n => n === '…' ? '<span class="dots">…</span>' : `<button class="pg${n === state.page ? ' on' : ''}" data-page="${n}" ${n === state.page ? 'aria-current="page"' : ''}>${n}</button>`).join('')}
-      <button class="pg" data-page="${state.page + 1}" ${state.page >= pages ? 'disabled' : ''} aria-label="Next page">${ICON.fwd}</button>
-    </nav>`;
-  };
-  const drawRows = () => {
-    const list = VISIBLE_BOOKS.filter(matches).sort((a, b) => state.dir * a.t.localeCompare(b.t) || a.id - b.id);
-    const pages = Math.max(1, Math.ceil(list.length / state.size));
-    state.page = Math.min(Math.max(1, state.page), pages);
-    const start = (state.page - 1) * state.size;
-    $('rows').innerHTML = list.slice(start, start + state.size).map(rowHTML).join('') || `<p class="empty">Няма намерени ${itemPlural}</p>`;
-    $('pager').innerHTML = pagerHTML(list.length, pages);
+  const syncViewSwitch = () => {
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      const on = btn.dataset.view === state.view;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
   };
 
-  drawTabs();
-  drawCar();
-  drawRows();
+  const loadMoreHTML = (shown, total) => {
+    if (!total) return '';
+    const remaining = Math.max(0, total - shown);
+    return `
+      <span class="lm-info">Показани <b>${shown}</b> от <b>${total}</b></span>
+      ${remaining > 0
+        ? `<button type="button" class="lm-btn" data-load-more>Зареди още (${remaining})</button>`
+        : `<span class="lm-done">Всички записи са показани</span>`}`;
+  };
+
+  const drawItems = () => {
+    const list = VISIBLE_BOOKS.filter(matches).sort((a, b) => state.dir * a.t.localeCompare(b.t) || a.id - b.id);
+    const slice = list.slice(0, state.limit);
+    const isGrid = state.view === 'grid';
+
+    syncViewSwitch();
+    $('listWrap').style.display = isGrid ? 'none' : '';
+    $('gridWrap').style.display = isGrid ? '' : 'none';
+
+    if (isGrid) {
+      $('gridWrap').innerHTML = slice.map(gridCardHTML).join('') || `<p class="empty">Няма намерени ${itemPlural}</p>`;
+    } else {
+      $('rows').innerHTML = slice.map(rowHTML).join('') || `<p class="empty">Няма намерени ${itemPlural}</p>`;
+    }
+    $('loadMoreBar').innerHTML = loadMoreHTML(slice.length, list.length);
+  };
+
+  const drawRows = drawItems;
+
+  // drawTabs();
+  // drawCar();
+  drawItems();
 
   const kv = (k, v) => `<div class="kv"><span>${k}</span><span>${v}</span></div>`;
   const panelHTML = b => {
@@ -189,7 +237,7 @@
     else {
       document.documentElement.dataset.theme = t;
       $('themeBtn').innerHTML = t === 'dark' ? ICON.sun : ICON.moon;
-      if (save) try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+      if (save) try { localStorage.setItem(THEME_KEY, t); } catch (e) { }
     }
   };
   setTheme(document.documentElement.dataset.theme || 'dark');
@@ -208,7 +256,7 @@
     state.sel = id;
     drawPanel();
     setPanel(true);
-    document.querySelectorAll('.row').forEach(r => r.classList.toggle('sel', +r.dataset.row === id));
+    document.querySelectorAll('[data-row]').forEach(r => r.classList.toggle('sel', +r.dataset.row === id));
   };
 
   document.addEventListener('click', e => {
@@ -219,10 +267,18 @@
     if (act === 'theme') setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
     if (act === 'right') wide() ? body.classList.toggle('no-r') : body.classList.toggle('show-r');
     if (hit('[data-close]')) setPanel(false);
-    if (hit('.row') && !hit('button, a')) handleRowActivate(+hit('.row').dataset.row);
+    if (hit('[data-row]') && !hit('button, a')) handleRowActivate(+hit('[data-row]').dataset.row);
+    if (hit('[data-view]')) {
+      const next = hit('[data-view]').dataset.view;
+      if (next !== state.view) {
+        state.view = next;
+        saveView(next);
+        drawItems();
+      }
+    }
     if (hit('[data-tab]')) { state.tab = hit('[data-tab]').dataset.tab; drawTabs(); drawCar(); }
-    if (hit('[data-sort]')) { state.dir = state.dir === 1 ? -1 : 1; state.page = 1; drawRows(); }
-    if (hit('[data-page]') && !hit('[data-page]').disabled) { state.page = +hit('[data-page]').dataset.page; drawRows(); document.querySelector('.tw').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (hit('[data-sort]')) { state.dir = state.dir === 1 ? -1 : 1; state.limit = LOAD_STEP; drawItems(); }
+    if (hit('[data-load-more]')) { state.limit += LOAD_STEP; drawItems(); }
     if (hit('#prev')) $('car').scrollBy({ left: -$('car').clientWidth * .8, behavior: 'smooth' });
     if (hit('#next')) $('car').scrollBy({ left: $('car').clientWidth * .8, behavior: 'smooth' });
     if (hit('[data-cycle-status]')) {
@@ -244,16 +300,8 @@
     drawPanel();
   });
 
-  $('pager').addEventListener('change', e => {
-    if (e.target.id === 'size') {
-      state.size = +e.target.value;
-      state.page = 1;
-      drawRows();
-    }
-  });
-
-  $('rows').addEventListener('keydown', e => {
-    const r = e.target.closest('.row');
+  $('lib').addEventListener('keydown', e => {
+    const r = e.target.closest('[data-row]');
     if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
       handleRowActivate(+r.dataset.row);
@@ -272,15 +320,15 @@
 
   $('q').addEventListener('input', e => {
     state.q = e.target.value.trim().toLowerCase();
-    state.page = 1;
+    state.limit = LOAD_STEP;
     drawCar();
-    drawRows();
+    drawItems();
   });
 
   $('cat').addEventListener('change', e => {
     state.cat = e.target.value;
-    state.page = 1;
+    state.limit = LOAD_STEP;
     drawCar();
-    drawRows();
+    drawItems();
   });
 })();
