@@ -69,20 +69,17 @@
   };
   const saveView = v => { try { localStorage.setItem(VIEW_KEY, v); } catch (e) { } };
 
-  const TABS = [['rec', 'Препоръчани'], ['new', 'Последно добавени']];
   const PANEL_EMPTY = `Изберете ${itemNoun} от списъка, за да видите детайлите тук.`;
   const LOAD_STEP = 12;
-  const state = { tab: 'rec', q: '', cat: '', dir: 0, limit: LOAD_STEP, view: loadView(), sel: null };
+  const state = { q: '', cat: '', dir: 0, limit: LOAD_STEP, view: loadView(), sel: null };
 
   const $ = id => document.getElementById(id);
-  const fmt = r => `${String(r).replace('.', ',')}<span>/5</span>`;
 
   const cover = b => `<div class="cv" style="background:${b.bg};color:${b.fg};background-size:cover;"></div>`;
   const bookUrl = b => {
     const extra = CFG.fromParam ? `&type=${encodeURIComponent(CFG.fromParam)}` : '';
     return `book.html?pageId=${encodeURIComponent(b.pageId)}&id=${b.id}${extra}`;
   };
-  const card = b => `<article class="bk" data-book="${b.id}" tabindex="0" role="link" aria-label="${b.t}"><a class="bk-link" href="${bookUrl(b)}">${cover(b)}<p class="bt">${b.t}</p><p class="ba">${b.a || ''}</p><p class="br">${fmt(b.r)}</p></a></article>`;
 
   const status = b => {
     const st = getBookStatus(b);
@@ -104,7 +101,6 @@
     const color = catColor(catName);
     return `<div class="g row${b.id === state.sel ? ' sel' : ''}" data-row="${b.id}" tabindex="0" style="animation-delay:${i * 35}ms">
       <div class="ti">${cover(b)}<div><p>${b.t}</p><b>${b.a || ''}</b></div></div>
-      <div class="rt">${fmt(b.r)}</div>
       <div class="cat"><span class="dot" style="background:${color}33;color:${color}">${catShort(catName)}</span>${catName}</div>
       <div class="status-cell">${status(b)}${pinBtn(b)}</div></div>`;
   };
@@ -121,14 +117,11 @@
         <p class="bt">${b.t}</p>
         <p class="ba">${b.a || ''}</p>
         <div class="lib-gcard-meta">
-          <span class="rt">${fmt(b.r)}</span>
           <span class="cat" title="${catName}"><span class="dot" style="background:${color}33;color:${color}">${catShort(catName)}</span></span>
         </div>
       </div>
     </article>`;
   };
-
-  //     <div class="ctl"><button class="ib" id="prev" aria-label="Предишни">${ICON.arrL}</button><div class="track"><i id="thumb"></i></div><button class="ib" id="next" aria-label="Следващи">${ICON.arrR}</button></div>
 
   $('lib').innerHTML = `
     <div class="filters">
@@ -139,28 +132,14 @@
         <button type="button" class="vs-btn" data-view="grid" title="Грид" aria-label="Грид">${ICON.gridView}<span>Грид</span></button>
       </div>
     </div>
-    <div class="tabs" id="tabs"></div>
-    <div class="car" id="car"></div>
     <div class="tw" id="listWrap"><div class="tbl">
-      <div class="g th"><button data-sort>Заглавие ${ICON.sort}</button><span>Оценка</span><span>Категория</span><span>Статус</span></div>
+      <div class="g th"><button data-sort>Заглавие ${ICON.sort}</button><span>Категория</span><span>Статус</span></div>
       <div id="rows"></div>
     </div></div>
     <div class="lib-grid" id="gridWrap" style="display:none;"></div>
     <div class="load-more-bar" id="loadMoreBar"></div>`;
 
   const matches = b => (!state.cat || b.category === state.cat) && (b.t + ' ' + (b.a || '')).toLowerCase().includes(state.q);
-  const drawTabs = () => $('tabs').innerHTML = TABS.map(([k, t]) => `<button class="tab${state.tab === k ? ' on' : ''}" data-tab="${k}">${t}</button>`).join('');
-  const thumb = () => {
-    const c = $('car'), t = $('thumb'), w = c.scrollWidth || 1;
-    t.style.width = Math.min(100, c.clientWidth / w * 100) + '%';
-    t.style.left = c.scrollLeft / w * 100 + '%';
-  };
-  const drawCar = () => {
-    const list = VISIBLE_BOOKS.filter(matches);
-    $('car').innerHTML = (state.tab === 'new' ? [...list].reverse() : list).map(card).join('') || `<p class="empty">Няма намерени ${itemPlural}</p>`;
-    $('car').scrollTo({ left: 0 });
-    thumb();
-  };
   const syncViewSwitch = () => {
     document.querySelectorAll('[data-view]').forEach(btn => {
       const on = btn.dataset.view === state.view;
@@ -198,8 +177,6 @@
 
   const drawRows = drawItems;
 
-  // drawTabs();
-  // drawCar();
   drawItems();
 
   const kv = (k, v) => `<div class="kv"><span>${k}</span><span>${v}</span></div>`;
@@ -210,7 +187,7 @@
       <div class="phead"><span>Детайли</span><button class="ib" data-close aria-label="Затвори">${ICON.x}</button></div>
       <div class="pcover">${cover(b)}</div>
       <h2 class="ptitle">${b.t}</h2><p class="pauthor">${b.a || ''}</p>
-      <div class="pmeta"><span class="rt">${fmt(b.r)}</span><span class="cat"><span class="dot" style="background:${color}33;color:${color}">${catShort(catName)}</span>${catName}</span></div>
+      <div class="pmeta"><span class="cat"><span class="dot" style="background:${color}33;color:${color}">${catShort(catName)}</span>${catName}</span></div>
       <div class="pactions">
         <a class="read-btn" href="${bookUrl(b)}">Отвори за четене</a>
         <button type="button" class="fav-pin-panel-btn${isFav(b) ? ' active' : ''}" data-toggle-fav="${b.id}">
@@ -276,11 +253,8 @@
         drawItems();
       }
     }
-    if (hit('[data-tab]')) { state.tab = hit('[data-tab]').dataset.tab; drawTabs(); drawCar(); }
     if (hit('[data-sort]')) { state.dir = state.dir === 1 ? -1 : 1; state.limit = LOAD_STEP; drawItems(); }
     if (hit('[data-load-more]')) { state.limit += LOAD_STEP; drawItems(); }
-    if (hit('#prev')) $('car').scrollBy({ left: -$('car').clientWidth * .8, behavior: 'smooth' });
-    if (hit('#next')) $('car').scrollBy({ left: $('car').clientWidth * .8, behavior: 'smooth' });
     if (hit('[data-cycle-status]')) {
       const b = find(hit('[data-cycle-status]').dataset.cycleStatus);
       if (b) { cycleBookStatus(b); drawRows(); drawPanel(); }
@@ -315,20 +289,15 @@
     }
   });
 
-  $('car').addEventListener('scroll', thumb, { passive: true });
-  addEventListener('resize', thumb);
-
   $('q').addEventListener('input', e => {
     state.q = e.target.value.trim().toLowerCase();
     state.limit = LOAD_STEP;
-    drawCar();
     drawItems();
   });
 
   $('cat').addEventListener('change', e => {
     state.cat = e.target.value;
     state.limit = LOAD_STEP;
-    drawCar();
     drawItems();
   });
 })();
