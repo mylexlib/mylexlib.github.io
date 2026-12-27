@@ -575,7 +575,7 @@ async function openLawRefInSidebar(lawId, artNum, paraNum) {
             <div class="law-sb-badge">${esc(law.abbr)}</div>
             <h3 class="law-sb-art">Чл. ${esc(artNum)}</h3>
             <p class="law-sb-err">Член ${esc(artNum)} не е намерен в ${esc(law.name)}.</p>
-            <a class="read-btn" href="laws.html#law=${encodeURIComponent(lawId)}" style="margin-top:12px;">Отвори ${esc(law.abbr)}</a>
+            <a class="read-btn" href="laws.html#law=${encodeURIComponent(lawId)}" target="_blank" rel="noopener noreferrer" style="margin-top:12px;">Отвори ${esc(law.abbr)}</a>
           </div>
         </div>`;
       return;
@@ -583,7 +583,7 @@ async function openLawRefInSidebar(lawId, artNum, paraNum) {
 
     const { chapterTitle, art, prevArt, nextArt } = found;
     const decisions = window.LAW_BRIDGE.findDecisionsForArticle(lawId, art.id);
-    const cleanArtId = String(art.id || '').replace(/^art-/i, '') || artNum;
+    const targetArtId = art.id || `art-${artNum}`;
 
     const parasHtml = (art.paragraphs || []).map(p => {
       const isHl = paraNum && String(p.num) === String(paraNum);
@@ -621,7 +621,7 @@ async function openLawRefInSidebar(lawId, artNum, paraNum) {
             <button class="ch-jump-btn" ${nextArt ? `data-law-nav="${esc(lawId)}" data-art-nav="${esc(nextNum)}"` : 'disabled'}>${nextArt ? esc(nextArt.number) : 'Край'} ›</button>
           </div>
 
-          <a class="read-btn" href="laws.html#law=${encodeURIComponent(lawId)}&art=${encodeURIComponent(cleanArtId)}" style="margin-top:12px;">
+          <a class="read-btn" href="laws.html#law=${encodeURIComponent(lawId)}&art=${encodeURIComponent(targetArtId)}" target="_blank" rel="noopener noreferrer" style="margin-top:12px;">
             Отвори в Нормативна уредба →
           </a>
         </div>

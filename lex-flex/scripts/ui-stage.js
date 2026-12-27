@@ -417,18 +417,26 @@ window.selectChapter = function (chapterId) {
 };
 
 window.jumpToArticle = function (articleId) {
+  const raw = String(articleId || "").trim();
+  const norm = raw.startsWith("art-") ? raw : `art-${raw.replace(/^чл\.\s*/i, "").replace(/\.$/, "").trim()}`;
+  const matchId = item => {
+    const id = String(item.article.id || "").toLowerCase();
+    return id === raw.toLowerCase() || id === norm.toLowerCase();
+  };
+
   let deck = getFilteredDeck();
-  let idx = deck.findIndex(item => item.article.id === articleId);
+  let idx = deck.findIndex(matchId);
 
   if (idx === -1) {
     resetFilters();
     deck = getFilteredDeck();
-    idx = deck.findIndex(item => item.article.id === articleId);
+    idx = deck.findIndex(matchId);
   }
 
   if (idx === -1) return;
 
-  state.highlightedArticleId = articleId;
+  const resolvedId = deck[idx].article.id;
+  state.highlightedArticleId = resolvedId;
 
   if (state.viewMode === "single") {
     state.animDir = idx > state.currentIndex ? "next" : idx < state.currentIndex ? "prev" : "fade";
@@ -436,13 +444,13 @@ window.jumpToArticle = function (articleId) {
     renderStage();
   } else {
     renderStage();
-    const card = document.getElementById(`card-${articleId}`);
+    const card = document.getElementById(`card-${resolvedId}`);
     if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   setTimeout(() => {
     state.highlightedArticleId = null;
-    const card = document.getElementById(`card-${articleId}`);
+    const card = document.getElementById(`card-${resolvedId}`);
     if (card) card.classList.remove("highlighted");
   }, 1800);
 };
